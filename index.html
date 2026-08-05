@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title> Cataganizer </title>
+</head>
+<body>
+    <h1 id="title"> Cataganizer </h1>
+    <p id="blurb"> This is a simple web application that lets you categorize movies, television shows, and other media by ranking them. It also lets you write small reviews of each item. </p>
+
+    <form>
+        <label for="title"> Title: </label>
+        <input type="text" id="title" name="title"> <br>
+        <label for="category"> Category: </label>
+        <select id="category" name="category">
+            <option value="Movie"> Movie </option>
+            <option value="TV Show"> TV Show </option>
+            <option value="Music Album"> Music Album </option>
+            <option value="Book"> Book </option>
+            <option value="Other"> Other </option>
+        </select> <br>
+        <label for="ranking"> Ranking:</label>
+        <select id="ranking" name="ranking"> 
+            <option value="1 *"> 1 * </option>
+            <option value="2 **"> 2 ** </option>
+            <option value="3 ***"> 3 *** </option>
+            <option value="4 ****"> 4 **** </option>
+            <option value="5 *****"> 5 ***** </option>
+        </select> <br>
+        <label for="review"> Review: </label>
+        <textarea id="review" rows="5" cols="40" name="review"></textarea> <br>
+        <button type="submit" value="Add Item">
+            Add Item
+        </button>
+    </form>
+
+    <hr>
+
+
+    <div id="library">
+        <h1 id="my-items"> My Library </h1>
+        <p id="placeholder"> (Media added will appear here) 
+        </p>
+    </div>
+
+</body>

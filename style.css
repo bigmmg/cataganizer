@@ -1,0 +1,26 @@
+body {
+    background-color: #181818;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#title{
+    text-align: center;
+    color: #d58cff;
+}
+
+#blurb {
+    text-align: center;
+    margin: auto;
+    max-width: 700px;
+}
+
+#my-items{
+    text-align: center;
+    color: #d58cff;
+}
+
+#placeholder {
+    text-align: center;
+    color: #ccc;
+}
