@@ -1,6 +1,7 @@
 const form = document.getElementById("game-form");
 const library = document.getElementById("library");
 
+const shelf = [];
 
 form.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -17,17 +18,59 @@ form.addEventListener("submit", function(event) {
     console.log(ranking);
     console.log(review);
 
+    if (title == "" || consoleName == "" || ranking == "" || review == "") {
+        alert("You haven't filled out one of the required fields. Please fill out all fields.");
+        return;
+    }
+
+
+    const game = {
+        title: title,
+        console: consoleName,
+        ranking: ranking,
+        review: review
+    };
+    
+    shelf.push(game);
+
+    createGameCard(game);
+
+    saveShelf();
+
+});
+
+loadShelf();
+
+function createGameCard(game) {
+
     const card = document.createElement("div");
+    card.classList.add("game-card");
 
     card.innerHTML = 
 `
-    <h2>${title}</h2>
-    <p>Console: ${consoleName}</p>
-    <p>Ranking: ${ranking}</p>
-    <p>Review: ${review}</p>
+    <h2>${game.title}</h2>
+    <p>Console: ${game.console}</p>
+    <p>Ranking: ${game.ranking}</p>
+    <p>Review: ${game.review}</p>
 `;
 
     library.appendChild(card);
 
     document.getElementById("placeholder").style.display = "none";  
-});
+    form.reset();
+}
+
+function saveShelf() {
+    localStorage.setItem("shelf", JSON.stringify(shelf));
+}
+
+function loadShelf() {
+    const savedShelf = localStorage.getItem("shelf");
+    if (savedShelf) {
+        const parsedShelf = JSON.parse(savedShelf);
+        parsedShelf.forEach(game => {
+            shelf.push(game);
+            createGameCard(game);
+        });
+    }
+}
