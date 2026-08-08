@@ -55,10 +55,12 @@ function createGameCard(game) {
     <p>Ranking: ${game.ranking}</p>
     <p>Review: ${game.review}</p>
     <button class="delete-button">Delete</button>
+    <button class="edit-button">Edit</button>
 
 `;
 
     const deleteButton = card.querySelector(".delete-button");
+    const editButton = card.querySelector(".edit-button");
 
     deleteButton.addEventListener("click", function() {
         const index = shelf.indexOf(game);
@@ -75,11 +77,32 @@ function createGameCard(game) {
         }
     });
 
+    editButton.addEventListener("click", function() {
+
+        const newRanking = prompt("Enter new ranking:", game.ranking);
+        const newReview = prompt("Enter new review:", game.review);
+
+        if (newRanking !== null && newReview !== null) {
+            game.ranking = newRanking;
+            game.review = newReview;
+        }
+
+        game.ranking = newRanking;
+        game.review = newReview;
+
+        card.querySelector("p:nth-of-type(2)").textContent = `Ranking: ${game.ranking}`;
+        card.querySelector("p:nth-of-type(3)").textContent = `Review: ${game.review}`;
+
+        saveShelf();
+    });
+    
     library.appendChild(card);
 
     document.getElementById("placeholder").style.display = "none";  
     form.reset();
 }
+
+
 
 function deleteGameCard(card) {
     card.remove();
