@@ -39,6 +39,8 @@ form.addEventListener("submit", function(event) {
 
 });
 
+
+
 loadShelf();
 
 function createGameCard(game) {
@@ -52,12 +54,35 @@ function createGameCard(game) {
     <p>Console: ${game.console}</p>
     <p>Ranking: ${game.ranking}</p>
     <p>Review: ${game.review}</p>
+    <button class="delete-button">Delete</button>
+
 `;
+
+    const deleteButton = card.querySelector(".delete-button");
+
+    deleteButton.addEventListener("click", function() {
+        const index = shelf.indexOf(game);
+
+        if (index !== -1) {
+            shelf.splice(index, 1);
+        }
+
+        deleteGameCard(card);
+        saveShelf();
+
+        if (shelf.length === 0) {
+            document.getElementById("placeholder").style.display = "block";
+        }
+    });
 
     library.appendChild(card);
 
     document.getElementById("placeholder").style.display = "none";  
     form.reset();
+}
+
+function deleteGameCard(card) {
+    card.remove();
 }
 
 function saveShelf() {

@@ -32,3 +32,8 @@ body {
     margin: 15px auto;
     width: 400px;
 }
+
+#game-form{
+    text-align: center;
+    padding: 20px;
+}
